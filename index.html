@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///C:/Users/enterprise/Downloads/stapeling_beperkingen_1.html -->
+<html lang="nl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stapeling van publiekrechtelijke beperkingen op rijksmonumentpercelen</title>
+<script src="./index_files/chart.umd.min.js.download"></script>
+<style>
+  :root{
+    --ink:        #16324F;
+    --ink-soft:   #2C4A68;
+    --paper:      #F6F2E7;
+    --paper-dim:  #EFE9D8;
+    --stamp:      #A3402B;
+    --stamp-soft: #C97A5D;
+    --moss:       #4B5D45;
+    --graphite:   #2B2B28;
+    --line:       #D6CFB8;
+    --line-soft:  #E4DEC9;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "IBM Plex Sans", Roboto, Arial, sans-serif;
+    --mono: "IBM Plex Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation:none !important; transition:none !important;} }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--graphite);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+  }
+
+  /* ---------- layout shell ---------- */
+  .shell{ display:grid; grid-template-columns: 240px 1fr; max-width:1280px; margin:0 auto; }
+  @media (max-width:900px){ .shell{ grid-template-columns: 1fr; } }
+
+  nav.toc{
+    position:sticky; top:0; align-self:start; height:100vh;
+    padding:2.5rem 1.5rem; overflow-y:auto;
+    border-right:1px solid var(--line);
+  }
+  @media (max-width:900px){
+    nav.toc{ position:static; height:auto; border-right:none; border-bottom:1px solid var(--line); padding:1.25rem 1.5rem; }
+  }
+  nav.toc .brand{
+    font-family:var(--mono); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--moss); margin-bottom:1.75rem; display:block;
+  }
+  nav.toc ul{ list-style:none; margin:0; padding:0; }
+  nav.toc li{ margin-bottom:.15rem; }
+  nav.toc a{
+    display:block; padding:.4rem .5rem; margin-left:-.5rem; border-radius:2px;
+    color:var(--ink-soft); text-decoration:none; font-size:.86rem;
+    border-left:2px solid transparent;
+  }
+  nav.toc a:hover, nav.toc a.active{ color:var(--stamp); border-left-color:var(--stamp); background:var(--paper-dim); }
+
+  main{ padding:0 clamp(1.5rem, 4vw, 5rem); }
+  section{ padding:4rem 0; border-bottom:1px solid var(--line-soft); max-width:760px; }
+  section.wide{ max-width:100%; }
+  section:last-of-type{ border-bottom:none; }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--moss); margin:0 0 .75rem 0;
+  }
+  h1,h2,h3{ font-family:var(--serif); font-weight:600; color:var(--ink); margin:0 0 1rem 0; }
+  h2{ font-size:1.7rem; }
+  h3{ font-size:1.2rem; margin-top:2rem; color:var(--ink-soft); }
+  p{ margin:0 0 1.1rem 0; }
+  strong{ color:var(--ink); }
+  .lede{ font-size:1.15rem; color:var(--ink-soft); }
+
+  a.inline{ color:var(--stamp); }
+
+  code, .mono{ font-family:var(--mono); }
+  .code-chip{
+    font-family:var(--mono); font-size:.82rem; background:var(--paper-dim);
+    border:1px solid var(--line); border-radius:3px; padding:.05rem .4rem;
+  }
+
+  ul.list, ol.list{ padding-left:1.3rem; }
+  ul.list li, ol.list li{ margin-bottom:.6rem; }
+
+  blockquote.rq{
+    font-family:var(--serif); font-style:italic; font-size:1.25rem; color:var(--ink);
+    border-left:3px solid var(--stamp); margin:1.5rem 0; padding:.3rem 0 .3rem 1.4rem;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding-top:5rem; max-width:100%;
+    display:grid; grid-template-columns: 1.3fr 1fr; gap:3rem; align-items:center;
+  }
+  @media (max-width:900px){ .hero{ grid-template-columns:1fr; padding-top:3rem; } }
+  .hero h1{ font-size:clamp(2rem, 4vw, 2.9rem); line-height:1.12; max-width:16ch; }
+  .hero .sub{ font-size:1.05rem; color:var(--ink-soft); max-width:44ch; margin-top:1rem; }
+  .hero .meta{ margin-top:2rem; font-family:var(--mono); font-size:.78rem; color:var(--moss); }
+  .hero .meta div{ margin-bottom:.25rem; }
+
+  /* stamp cluster signature */
+  .stampfield{ position:relative; height:300px; display:flex; align-items:center; justify-content:center; }
+  .stamp{
+    position:absolute; border-radius:50%; border:2.5px dashed currentColor;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:var(--serif); text-align:center; mix-blend-mode:multiply;
+    animation:stampIn .7s cubic-bezier(.2,.8,.2,1) backwards;
+  }
+  .stamp .n{ font-size:2.1rem; font-weight:700; line-height:1; }
+  .stamp .l{ font-family:var(--mono); font-size:.58rem; letter-spacing:.08em; text-transform:uppercase; margin-top:.35rem; max-width:9ch; }
+  .stamp--main{ width:210px; height:210px; color:var(--stamp); transform:rotate(-6deg); z-index:3; animation-delay:.05s; }
+  .stamp--a{ width:150px; height:150px; color:var(--ink); left:8%; top:6%; transform:rotate(10deg); z-index:2; animation-delay:.25s; }
+  .stamp--b{ width:130px; height:130px; color:var(--moss); right:2%; bottom:2%; transform:rotate(-14deg); z-index:1; animation-delay:.4s; }
+  @keyframes stampIn{ from{ opacity:0; transform:scale(.7) rotate(0deg); } }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- stat row ---------- */
+  .statrow{ display:flex; gap:2.5rem; flex-wrap:wrap; margin:2rem 0; }
+  .stat{ min-width:140px; }
+  .stat .v{ font-family:var(--serif); font-size:2.1rem; color:var(--stamp); font-weight:600; }
+  .stat .k{ font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); }
+
+  /* ---------- method steps (real sequence) ---------- */
+  .steps{ counter-reset:step; padding-left:0; list-style:none; }
+  .steps li{
+    counter-increment:step; position:relative; padding-left:3rem; margin-bottom:1.4rem;
+  }
+  .steps li::before{
+    content:counter(step); position:absolute; left:0; top:-.1rem;
+    font-family:var(--mono); font-size:.85rem; width:2rem; height:2rem;
+    border:1px solid var(--ink); border-radius:50%; display:flex; align-items:center; justify-content:center;
+    color:var(--ink);
+  }
+
+  /* ---------- chart cards ---------- */
+  .chart-grid{ display:grid; grid-template-columns:1fr; gap:2.5rem; max-width:900px; }
+  .chart-card{
+    background:#fff; border:1px solid var(--line); border-radius:6px; padding:1.5rem 1.5rem 1rem;
+  }
+  .chart-card h3{ margin-top:0; font-size:1.05rem; }
+  .chart-card .cap{ font-size:.82rem; color:var(--ink-soft); margin-top:.5rem; }
+  .chart-wrap{ position:relative; height:320px; }
+  .chart-wrap.donut{ height:280px; max-width:340px; margin:0 auto; }
+
+  /* ---------- table ---------- */
+  .table-tools{ display:flex; gap:1rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap; }
+  .table-tools input{
+    font-family:var(--sans); font-size:.9rem; padding:.5rem .7rem; border:1px solid var(--line);
+    border-radius:4px; background:#fff; min-width:220px;
+  }
+  .table-tools .count{ font-family:var(--mono); font-size:.78rem; color:var(--moss); }
+  table.data{ width:100%; border-collapse:collapse; font-size:.88rem; background:#fff; }
+  table.data th, table.data td{ padding:.55rem .7rem; border-bottom:1px solid var(--line-soft); text-align:left; }
+  table.data th{
+    font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--moss); cursor:pointer; user-select:none; position:sticky; top:0; background:#fff;
+    border-bottom:2px solid var(--line);
+  }
+  table.data th:hover{ color:var(--stamp); }
+  table.data td.num{ font-family:var(--mono); text-align:right; }
+  table.data td.code{ font-family:var(--mono); font-weight:600; color:var(--ink); }
+  .table-scroll{ max-height:480px; overflow-y:auto; border:1px solid var(--line); border-radius:6px; }
+
+  /* ---------- sparql block ---------- */
+  .sparql{
+    position:relative; background:var(--ink); color:#EAE3CF; border-radius:6px; padding:1.4rem 1.5rem;
+    font-family:var(--mono); font-size:.82rem; overflow-x:auto; white-space:pre;
+  }
+  .copy-btn{
+    position:absolute; top:.8rem; right:.8rem; font-family:var(--mono); font-size:.68rem;
+    background:transparent; color:#EAE3CF; border:1px solid #4a678a; border-radius:3px;
+    padding:.3rem .6rem; cursor:pointer;
+  }
+  .copy-btn:hover{ background:#22456b; }
+
+  footer{ padding:3rem clamp(1.5rem,4vw,5rem) 4rem; font-size:.8rem; color:var(--ink-soft); max-width:760px; }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <nav class="toc">
+    <span class="brand">RCE · CHO-KENNIS</span>
+    <ul id="tocList">
+      <li><a href="file:///C:/Users/enterprise/Downloads/stapeling_beperkingen_1.html#samenvatting">Samenvatting</a></li>
+      <li><a href="file:///C:/Users/enterprise/Downloads/stapeling_beperkingen_1.html#aanleiding">Aanleiding</a></li>
+      <li><a href="file:///C:/Users/enterprise/Downloads/stapeling_beperkingen_1.html#methode">Methode</a></li>
+      <li><a href="file:///C:/Users/enterprise/Downloads/stapeling_beperkingen_1.html#resultaten">Resultaten</a></li>
+      <li><a href="file:///C:/Users/enterprise/Downloads/stapeling_beperkingen_1.html#duiding">Duiding</a></li>
+      <li><a href="file:///C:/Users/enterprise/Downloads/stapeling_beperkingen_1.html#kanttekeningen">Kanttekeningen</a></li>
+      <li><a href="file:///C:/Users/enterprise/Downloads/stapeling_beperkingen_1.html#vervolg">Vervolgstappen</a></li>
+      <li><a href="file:///C:/Users/enterprise/Downloads/stapeling_beperkingen_1.html#bijlage">Bijlage — data &amp; query</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Analyse · Kadaster Kennisgraaf</span>
+        <h1>Stapeling van publiekrechtelijke beperkingen op rijksmonumentpercelen</h1>
+        <p class="sub">Van elk perceel met een rijksmonumentregistratie is nagegaan welke andere wettelijke beperkingen er — naast de Erfgoedwet — nog meer op liggen.</p>
+        <div class="meta">
+          <div>Bron: data.kkg.kadaster.nl / SPARQL-endpoint</div>
+          <div>Rijksdienst voor het Cultureel Erfgoed · 6 juli 2026</div>
+        </div>
+      </div>
+      <div class="stampfield" aria-hidden="true">
+        <div class="stamp stamp--a"><span class="n">EWE</span><span class="l">Rijksmonument</span></div>
+        <div class="stamp stamp--b"><span class="n">WBB</span><span class="l">Bodem</span></div>
+        <div class="stamp stamp--main"><span class="n">18,5%</span><span class="l">draagt ook een andere beperking</span></div>
+      </div>
+    </section>
+
+    <section id="samenvatting" class="reveal in">
+      <span class="eyebrow">01</span>
+      <h2>Samenvatting</h2>
+      <p class="lede">Van de 88.621 percelen met een rijksmonument-beperking (EWE) dragen er 16.358 ook nog minstens één andere publiekrechtelijke beperking.</p>
+      <div class="statrow">
+        <div class="stat"><div class="v">88.621</div><div class="k">percelen met EWE</div></div>
+        <div class="stat"><div class="v">16.358</div><div class="k">met extra beperking</div></div>
+        <div class="stat"><div class="v">18,5%</div><div class="k">aandeel stapeling</div></div>
+        <div class="stat"><div class="v">32</div><div class="k">andere grondslagcodes</div></div>
+      </div>
+      <p>De grootste categorie is de Huisvestingswet-splitsingsvergunning (11.538 percelen), gevolgd door de Wet Natuurbescherming (2.547) en een cluster bodem-gerelateerde beperkingen op basis van de Wet bodembescherming en de Omgevingswet (samen ruim 2.400 percelen).</p>
+      <p>Dat is relevant voor RCE: een aanzienlijk deel van de rijksmonumenten valt niet geïsoleerd binnen het erfgoedregime, maar tegelijk onder één of meer andere wettelijke regimes. Vergunning- en handhavingstrajecten op die percelen raken dan al snel meerdere loketten en wetten tegelijk.</p>
+    </section>
+
+    <section id="aanleiding" class="reveal">
+      <span class="eyebrow">02</span>
+      <h2>Aanleiding en vraagstelling</h2>
+      <p>Dit bouwt voort op de eerdere landelijke vergelijking tussen het rijksmonumentenregister en de BRK-PB-registraties in het Kadaster Kennisgraaf (alle 67.494 rijksmonumenten). Die vergelijking keek naar de juistheid van de EWE-registratie zelf. Deze analyse kijkt naar een ander aspect van dezelfde data: welke andere publiekrechtelijke beperkingen liggen er, naast de erfgoedbeperking, op diezelfde percelen?</p>
+      <blockquote class="rq">“Op hoeveel percelen met een EWE-beperking (rijksmonument) staat er óók nog een heel andere publiekrechtelijke beperking — zoals bodemsanering, een Wabo-last, of een natuurbeschermingscode — en welke combinaties komen het vaakst voor?”</blockquote>
+    </section>
+
+    <section id="methode" class="reveal">
+      <span class="eyebrow">03</span>
+      <h2>Methode</h2>
+      <p>Uitgevoerd rechtstreeks op het KKG SPARQL-endpoint, met de imxgeo-ontologie. Een beperking is een <span class="code-chip">imxgeo:Beperking</span> met een grondslagcode en een koppeling <span class="code-chip">imxgeo:isBeperkingOpPerceel</span> naar het perceel. Eén EWE-beperking kan op meerdere percelen liggen, wat verklaart waarom het aantal EWE-percelen (88.621) hoger ligt dan het aantal EWE-beperkingen (63.101).</p>
+      <ol class="steps">
+        <li>Bepaal de percelen die een beperking met grondslagcode “EWE” dragen (rijksmonument).</li>
+        <li>Zoek voor diezelfde percelen alle overige beperkingen op, ongeacht grondslagcode.</li>
+        <li>Sluit de erfgoed-gerelateerde codes zelf uit (EWE, EWD, EWC, EWA, EW, GWA).</li>
+        <li>Groepeer de resterende beperkingen op grondslagcode en tel unieke percelen per code.</li>
+      </ol>
+      <p>De volledige SPARQL-query staat in de bijlage. Er is gewerkt met gelijkheidsfilters op de grondslagcode — geen brede tekst-scans — waardoor de query’s ruim binnen de time-out van het endpoint bleven.</p>
+    </section>
+
+    <section id="resultaten" class="wide reveal">
+      <span class="eyebrow">04</span>
+      <h2>Resultaten</h2>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Aandeel percelen met stapeling</h3>
+          <div class="chart-wrap donut"><canvas id="chartOverlap" width="420" height="420" style="display: block; box-sizing: border-box; height: 280px; width: 280px;"></canvas></div>
+          <p class="cap">81,5% van de EWE-percelen draagt uitsluitend de erfgoedbeperking; 18,5% draagt ook nog minstens één andere.</p>
+        </div>
+
+        <div class="chart-card">
+          <h3>Verdeling naar thema</h3>
+          <div class="chart-wrap"><canvas id="chartCategorieen" width="960" height="480" style="display: block; box-sizing: border-box; height: 320px; width: 640px;"></canvas></div>
+          <p class="cap">Categorieën tellen niet op tot 16.358, omdat één perceel in meerdere categorieën kan voorkomen.</p>
+        </div>
+
+        <div class="chart-card">
+          <h3>Top 10 losse grondslagcodes</h3>
+          <div class="chart-wrap"><canvas id="chartTop10" width="960" height="480" style="display: block; box-sizing: border-box; height: 320px; width: 640px;"></canvas></div>
+          <p class="cap">De Huisvestingswet-splitsingsvergunning (HVA) is dominant — een factor 4 à 5 meer dan de nummer twee.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="duiding" class="reveal">
+      <span class="eyebrow">05</span>
+      <h2>Duiding</h2>
+      <h3>Huisvestingswet (HVA) — grootste categorie</h3>
+      <p>Veel rijksmonumenten zijn (voormalige) grachtenpanden of herenhuizen in binnensteden — juist het type pand dat vaak wordt gesplitst in meerdere wooneenheden. Deze combinatie zegt vooral iets over het woningtype van monumenten in stedelijk gebied, minder over een conflict tussen wetgeving.</p>
+      <h3>Bodem- en natuurbeperkingen — relevanter voor RCE</h3>
+      <p>Interessanter is het cluster bodem-gerelateerde beperkingen (samen ruim 2.400 percelen) en de 2.547 percelen met een Wet Natuurbescherming-beperking. Dit sluit aan bij eerdere verkenningen naar industrieel erfgoed (spoorwegobjecten, gemalen, fabrieksgebouwen): dat type monument heeft vaker een industrieel gebruiksverleden en dus een grotere kans op bodemverontreiniging. Een vervolgvraag: zijn bodem-beperkingen oververtegenwoordigd bij industriële monumenttypen t.o.v. kerken of woonhuizen?</p>
+      <h3>Wabo- en Omgevingswet-handhaving</h3>
+      <p>De combinatie met Wabo- en Omgevingswet-handhavingsinstrumenten (circa 530 percelen) duidt op actieve of afgeronde handhavingstrajecten op monumentpercelen — een kleine, maar voor toezicht en advisering relevante groep.</p>
+    </section>
+
+    <section id="kanttekeningen" class="reveal">
+      <span class="eyebrow">06</span>
+      <h2>Kanttekeningen</h2>
+      <ul class="list">
+        <li>De KKG-registratie van EWE-beperkingen is een surrogaat voor het rijksmonumentenregister, niet het register zelf — uit de eerdere landelijke vergelijking bleken al kleine verschillen tussen beide bronnen.</li>
+        <li>Beperkingen in het KKG betreffen alleen actuele, ingeschreven publiekrechtelijke aantekeningen; historische of doorgehaalde beperkingen zijn niet meegenomen.</li>
+        <li>Deze analyse telt percelen, niet monumenten: één monument kan meerdere percelen beslaan.</li>
+        <li>De thematische categorisering (bodem, natuur, woningwet, …) is handmatig toegekend op basis van de wettelijke grondslag-omschrijving, geen officiële KKG-classificatie.</li>
+      </ul>
+    </section>
+
+    <section id="vervolg" class="reveal">
+      <span class="eyebrow">07</span>
+      <h2>Mogelijke vervolgstappen</h2>
+      <ul class="list">
+        <li>Koppel de bodem-gerelateerde beperkingen aan het monumenttype/functie uit het RCE CHO-endpoint om te toetsen of industrieel erfgoed oververtegenwoordigd is.</li>
+        <li>Breng de geografische spreiding in kaart: zijn er gemeenten waar stapeling opvallend vaker voorkomt?</li>
+        <li>Onderzoek de tijdlijn: welke beperking werd doorgaans eerder ingeschreven — de EWE-beperking of de andere?</li>
+      </ul>
+    </section>
+
+    <section id="bijlage" class="wide reveal">
+      <span class="eyebrow">08</span>
+      <h2>Bijlage — volledige tabel &amp; SPARQL-query</h2>
+
+      <h3>Alle grondslagcodes</h3>
+      <div class="table-tools">
+        <input type="text" id="tableFilter" placeholder="Zoek op code of omschrijving…">
+        <span class="count" id="tableCount">32 / 32 codes</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data" id="dataTable">
+          <thead>
+            <tr>
+              <th data-key="code">Code</th>
+              <th data-key="label">Omschrijving</th>
+              <th data-key="count" style="text-align:right">Aantal percelen</th>
+            </tr>
+          </thead>
+          <tbody id="dataTableBody"><tr><td class="code">HVA</td><td>Huisvestingswet: splitsingsvergunning</td><td class="num">11.538</td></tr><tr><td class="code">NM</td><td>Wet Natuurbescherming: besluit art. 9.1</td><td class="num">2.547</td></tr><tr><td class="code">WBI</td><td>Wet bodembescherming: bevoegdheid G4/plusregio</td><td class="num">1.275</td></tr><tr><td class="code">KW</td><td>Wet bodembescherming: kennisgeving/bevel/beschikking</td><td class="num">1.002</td></tr><tr><td class="code">WOA</td><td>Wabo: last onder bestuursdwang/dwangsom (rechtsopvolgers)</td><td class="num">332</td></tr><tr><td class="code">OHA</td><td>Omgevingswet: herstelsanctie (rechtsopvolgers)</td><td class="num">110</td></tr><tr><td class="code">WWE</td><td>Woningwet: last onder bestuursdwang/dwangsom (rechtsopvolgers)</td><td class="num">108</td></tr><tr><td class="code">WBD</td><td>Wet bodembescherming: instemming verslag</td><td class="num">57</td></tr><tr><td class="code">OHB</td><td>Omgevingswet: handhavingsbesluit (rechtsopvolgers)</td><td class="num">49</td></tr><tr><td class="code">GWC</td><td>Gemeentewet: bekostigingsbesluit baatbelasting</td><td class="num">43</td></tr><tr><td class="code">WBC</td><td>Wet bodembescherming: instemming verslag uniforme sanering</td><td class="num">42</td></tr><tr><td class="code">AOA</td><td>Awbow overgangsrecht: beschikking ernst/spoed</td><td class="num">29</td></tr><tr><td class="code">BG</td><td>Belemmeringenwet Privaatrecht: besluit</td><td class="num">26</td></tr><tr><td class="code">WBA</td><td>Wet bodembescherming: ernstige verontreiniging/sanering</td><td class="num">23</td></tr><tr><td class="code">WBE</td><td>Wet bodembescherming: instemming nazorgplan</td><td class="num">22</td></tr><tr><td class="code">WWA</td><td>Woningwet: voorzieningen tot niveau nieuwbouw</td><td class="num">17</td></tr><tr><td class="code">WRA</td><td>Wet ruimtelijke ordening: exploitatieplan</td><td class="num">11</td></tr><tr><td class="code">WVA</td><td>Wet voorkeursrecht gemeenten: aanwijzing gronden</td><td class="num">8</td></tr><tr><td class="code">OGE</td><td>Omgevingswet: gedoogplicht energie/mijnbouw</td><td class="num">5</td></tr><tr><td class="code">WA</td><td>Woningwet: aanschrijving</td><td class="num">3</td></tr><tr><td class="code">WWB</td><td>Woningwet: voorzieningen welstand</td><td class="num">3</td></tr><tr><td class="code">OPA</td><td>Opiumwet: sluiting object</td><td class="num">3</td></tr><tr><td class="code">OLF</td><td>Omgevingswet: maatwerkvoorschrift functiewijziging</td><td class="num">2</td></tr><tr><td class="code">WBB</td><td>Wet bodembescherming: bevel ongewoon voorval</td><td class="num">2</td></tr><tr><td class="code">BL</td><td>Belemmeringenwet Landsverdediging: besluit</td><td class="num">2</td></tr><tr><td class="code">OGJ</td><td>Omgevingswet: gedoogplicht waterstaatswerk</td><td class="num">2</td></tr><tr><td class="code">WWF</td><td>Woningwet: last onder bestuursdwang (niet-rechtsopvolgers)</td><td class="num">2</td></tr><tr><td class="code">WOB</td><td>Wabo: last onder bestuursdwang (niet-rechtsopvolgers)</td><td class="num">1</td></tr><tr><td class="code">GWB</td><td>Gemeentewet: sluiting woning/lokaal/erf</td><td class="num">1</td></tr><tr><td class="code">OGB</td><td>Omgevingswet: gedoogplicht infrastructuur/waterwerken</td><td class="num">1</td></tr><tr><td class="code">OBA</td><td>Omgevingswet: verplichting treffen maatregelen</td><td class="num">1</td></tr><tr><td class="code">OLD</td><td>Omgevingswet: maatwerkvoorschrift na sanering</td><td class="num">1</td></tr></tbody>
+        </table>
+      </div>
+
+      <h3>SPARQL-query (kern)</h3>
+      <div class="sparql" id="sparqlBlock"><button class="copy-btn" id="copyBtn">kopieer</button>PREFIX imxgeo: &lt;http://modellen.geostandaarden.nl/def/imx-geo#&gt;
+SELECT ?grondslagcode (COUNT(DISTINCT ?perceel) AS ?aantal) WHERE {
+  {
+    SELECT DISTINCT ?perceel WHERE {
+      ?ewe imxgeo:grondslagcode "EWE" ;
+           imxgeo:isBeperkingOpPerceel ?perceel .
+    }
+  }
+  ?other imxgeo:isBeperkingOpPerceel ?perceel ;
+         imxgeo:grondslagcode ?grondslagcode .
+  FILTER(?grondslagcode NOT IN ("EWE","EWD","EWC","EWA","EW","GWA"))
+}
+GROUP BY ?grondslagcode
+ORDER BY DESC(?aantal)</div>
+      <p style="font-size:.85rem; color:var(--ink-soft); margin-top:.75rem;">Uitgevoerd tegen data.kkg.kadaster.nl op 6 juli 2026, via POST (i.v.m. de bekende HTTP 431-beperking bij grote GET-requests).</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  Rijksdienst voor het Cultureel Erfgoed · Analyse op basis van de Kadaster Kennisgraaf · oorspronkelijk uitgebracht als Word-rapport, 6 juli 2026.
+</footer>
+
+<script>
+const RAW = {"HVA": 11538, "NM": 2547, "WBI": 1275, "KW": 1002, "WOA": 332, "OHA": 110,
+  "WWE": 108, "WBD": 57, "OHB": 49, "GWC": 43, "WBC": 42, "AOA": 29, "BG": 26,
+  "WBA": 23, "WBE": 22, "WWA": 17, "WRA": 11, "WVA": 8, "OGE": 5, "WA": 3,
+  "WWB": 3, "OPA": 3, "OLF": 2, "WBB": 2, "BL": 2, "OGJ": 2, "WWF": 2, "WOB": 1,
+  "GWB": 1, "OGB": 1, "OBA": 1, "OLD": 1};
+
+const LABELS = {
+  "HVA": "Huisvestingswet: splitsingsvergunning",
+  "NM": "Wet Natuurbescherming: besluit art. 9.1",
+  "WBI": "Wet bodembescherming: bevoegdheid G4/plusregio",
+  "KW": "Wet bodembescherming: kennisgeving/bevel/beschikking",
+  "WOA": "Wabo: last onder bestuursdwang/dwangsom (rechtsopvolgers)",
+  "OHA": "Omgevingswet: herstelsanctie (rechtsopvolgers)",
+  "WWE": "Woningwet: last onder bestuursdwang/dwangsom (rechtsopvolgers)",
+  "WBD": "Wet bodembescherming: instemming verslag",
+  "OHB": "Omgevingswet: handhavingsbesluit (rechtsopvolgers)",
+  "GWC": "Gemeentewet: bekostigingsbesluit baatbelasting",
+  "WBC": "Wet bodembescherming: instemming verslag uniforme sanering",
+  "AOA": "Awbow overgangsrecht: beschikking ernst/spoed",
+  "BG": "Belemmeringenwet Privaatrecht: besluit",
+  "WBA": "Wet bodembescherming: ernstige verontreiniging/sanering",
+  "WBE": "Wet bodembescherming: instemming nazorgplan",
+  "WWA": "Woningwet: voorzieningen tot niveau nieuwbouw",
+  "WRA": "Wet ruimtelijke ordening: exploitatieplan",
+  "WVA": "Wet voorkeursrecht gemeenten: aanwijzing gronden",
+  "OGE": "Omgevingswet: gedoogplicht energie/mijnbouw",
+  "WA": "Woningwet: aanschrijving",
+  "WWB": "Woningwet: voorzieningen welstand",
+  "OPA": "Opiumwet: sluiting object",
+  "OLF": "Omgevingswet: maatwerkvoorschrift functiewijziging",
+  "WBB": "Wet bodembescherming: bevel ongewoon voorval",
+  "BL": "Belemmeringenwet Landsverdediging: besluit",
+  "OGJ": "Omgevingswet: gedoogplicht waterstaatswerk",
+  "WWF": "Woningwet: last onder bestuursdwang (niet-rechtsopvolgers)",
+  "WOB": "Wabo: last onder bestuursdwang (niet-rechtsopvolgers)",
+  "GWB": "Gemeentewet: sluiting woning/lokaal/erf",
+  "OGB": "Omgevingswet: gedoogplicht infrastructuur/waterwerken",
+  "OBA": "Omgevingswet: verplichting treffen maatregelen",
+  "OLD": "Omgevingswet: maatwerkvoorschrift na sanering"
+};
+
+const CATEGORIES = {
+  "Huisvestingswet (splitsing)": ["HVA"],
+  "Natuurbescherming": ["NM"],
+  "Bodem (Wbb / Omgevingswet-nazorg)": ["KW","WBI","WBD","WBC","WBA","WBE","WBB","OLD"],
+  "Omgevingsrecht / Wabo / handhaving": ["WOA","WOB","OHA","OHB","OBA","OGJ","OGB","OGE","OLF","AOA"],
+  "Woningwet / bouw": ["WA","WWA","WWB","WWE","WWF"],
+  "Overig (privaatrecht, RO, opium e.d.)": ["BG","BL","OPA","WRA","WVA"],
+  "Gemeentewet": ["GWB","GWC"]
+};
+
+const PALETTE = { ink:"#16324F", inkSoft:"#2C4A68", stamp:"#A3402B", stampSoft:"#C97A5D", moss:"#4B5D45", line:"#D6CFB8" };
+
+function renderCharts(){
+  if (typeof Chart === 'undefined'){
+    document.querySelectorAll('.chart-wrap').forEach(w=>{
+      w.innerHTML = '<p style="font-size:.8rem;color:var(--ink-soft);padding:1rem 0;">Grafiekbibliotheek kon niet laden (geen netwerktoegang). Cijfers staan in de tabel in de bijlage.</p>';
+    });
+    return;
+  }
+
+  Chart.defaults.font.family = "IBM Plex Mono, SF Mono, Consolas, monospace";
+  Chart.defaults.font.size = 11;
+  Chart.defaults.color = "#2B2B28";
+
+  new Chart(document.getElementById('chartOverlap'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Alleen EWE-beperking', 'EWE + andere beperking'],
+      datasets: [{ data: [72263, 16358], backgroundColor: ['#D8D3C4', PALETTE.stamp], borderColor:'#fff', borderWidth:2 }]
+    },
+    options: {
+      plugins: { legend: { position:'bottom', labels:{ boxWidth:12, padding:14 } } },
+      cutout: '62%'
+    }
+  });
+
+  const catSums = Object.entries(CATEGORIES).map(([name, codes]) => ({
+    name, sum: codes.reduce((a,c)=> a + (RAW[c]||0), 0)
+  })).sort((a,b)=> a.sum - b.sum);
+
+  new Chart(document.getElementById('chartCategorieen'), {
+    type: 'bar',
+    data: {
+      labels: catSums.map(c=>c.name),
+      datasets: [{ data: catSums.map(c=>c.sum), backgroundColor: PALETTE.ink, borderRadius:2 }]
+    },
+    options: {
+      indexAxis: 'y',
+      plugins: { legend:{ display:false } },
+      scales: { x: { grid:{ color:PALETTE.line } }, y: { grid:{ display:false } } }
+    }
+  });
+
+  const top10 = Object.entries(RAW).sort((a,b)=>b[1]-a[1]).slice(0,10).reverse();
+  new Chart(document.getElementById('chartTop10'), {
+    type: 'bar',
+    data: {
+      labels: top10.map(([code])=>code),
+      datasets: [{ data: top10.map(([,v])=>v), backgroundColor: PALETTE.stampSoft, borderRadius:2 }]
+    },
+    options: {
+      indexAxis: 'y',
+      plugins: { legend:{ display:false } },
+      scales: { x: { grid:{ color:PALETTE.line } }, y: { grid:{ display:false } } }
+    }
+  });
+}
+
+try { renderCharts(); } catch(e){ console.error('Chart rendering failed:', e); }
+
+/* --- data table --- */
+let rows = Object.entries(RAW).map(([code, count]) => ({ code, label: LABELS[code]||'', count }));
+rows.sort((a,b)=> b.count - a.count);
+let sortKey = 'count', sortDir = -1;
+
+function renderTable(){
+  const q = document.getElementById('tableFilter').value.toLowerCase();
+  const filtered = rows.filter(r => r.code.toLowerCase().includes(q) || r.label.toLowerCase().includes(q));
+  filtered.sort((a,b)=>{
+    if (sortKey==='count') return (a.count-b.count)*sortDir;
+    return a[sortKey].localeCompare(b[sortKey]) * sortDir;
+  });
+  document.getElementById('dataTableBody').innerHTML = filtered.map(r =>
+    `<tr><td class="code">${r.code}</td><td>${r.label}</td><td class="num">${r.count.toLocaleString('nl-NL')}</td></tr>`
+  ).join('');
+  document.getElementById('tableCount').textContent = filtered.length + ' / ' + rows.length + ' codes';
+}
+document.getElementById('tableFilter').addEventListener('input', renderTable);
+document.querySelectorAll('#dataTable th').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    const key = th.dataset.key;
+    sortDir = (sortKey===key) ? -sortDir : -1;
+    sortKey = key;
+    renderTable();
+  });
+});
+renderTable();
+
+/* --- copy sparql --- */
+document.getElementById('copyBtn').addEventListener('click', ()=>{
+  const text = document.getElementById('sparqlBlock').innerText.replace(/^kopieer\s*/,'');
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn = document.getElementById('copyBtn');
+    const old = btn.textContent; btn.textContent = 'gekopieerd';
+    setTimeout(()=> btn.textContent = old, 1500);
+  });
+});
+
+/* --- scroll reveal + toc active state --- */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.12 });
+revealEls.forEach(el=> io.observe(el));
+
+const sections = document.querySelectorAll('main section[id]');
+const links = document.querySelectorAll('nav.toc a');
+const navIo = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    const link = document.querySelector(`nav.toc a[href="#${e.target.id}"]`);
+    if(!link) return;
+    if(e.isIntersecting) links.forEach(l=>l.classList.remove('active')), link.classList.add('active');
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(s=> navIo.observe(s));
+</script>
+
+
+</body></html>
